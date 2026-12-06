@@ -1,0 +1,7 @@
+{
+  "medusa": {
+    "version": "1.0.27",
+    "url": "https://github.com/pymedusa/Medusa/archive/3455bfbde7610b3fa16c1ed9d9c6aaf70942e8b2.tar.gz",
+    "sha256": "bfa5e0e1736c70234c5a67121ba965568162d643e7a2307edbfd744d0bc2bbc3"
+  }
+}
