@@ -32,7 +32,7 @@ RUN --mount=type=cache,target=/var/cache,sharing=locked \
     --mount=type=bind,source=files,target=/mnt/files <<ENDRUN
 set -uex
 umask 0022
-apk add --no-interactive bash ca-certificates coreutils curl ffmpeg libcurl-minimal libstdc++ mediainfo 7zip python-3.13 tzdata
+apk add --no-interactive bash ca-certificates coreutils curl ffmpeg libcurl-minimal libstdc++ mediainfo 7zip python-3.15 tzdata
 mkdir -p /opt/medusa
 cp -a /mnt/medusa/. /opt/medusa
 cp -a /mnt/files/. /
