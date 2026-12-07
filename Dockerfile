@@ -38,10 +38,9 @@ cp -a /mnt/medusa/. /opt/medusa
 cp -a /mnt/files/. /
 find /entry.d -type f -regex '.*\.\(sh\|envsh\)$' -print0 | xargs -r0 chmod +x
 chmod +x /entry.sh /healthcheck.sh
-mkdir -p /ipc/medusa /config /media /downloads
-chmod 755 /ipc
-chmod 700 /ipc/medusa /config /media /downloads
-chown nonroot:nonroot /ipc/medusa /config /media /downloads
+mkdir -p /config /media /downloads
+chmod 700 /config /media /downloads
+chown nonroot:nonroot /config /media /downloads
 find / -xdev -exec touch -hd "@${SOURCE_DATE_EPOCH}" {} + || true
 ENDRUN
 
@@ -50,7 +49,7 @@ ENV APP_BIN=python3 \
     PYTHONDONTWRITEBYTECODE=1
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=5 \
   CMD [ "/healthcheck.sh" ]
-VOLUME [ "/config", "/ipc/medusa", "/media", "/downloads" ]
+VOLUME [ "/config", "/media", "/downloads" ]
 USER nonroot
 ENTRYPOINT [ "/entry.sh" ]
 CMD [ "python3", "-OO", "/opt/medusa/start.py", "--datadir", "/config" ]
